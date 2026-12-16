@@ -5,6 +5,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Redirect www to the main domain (lands directly on HTTPS)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
   # Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -88,6 +92,15 @@
 
   # Referrer policy
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Tell browsers to use HTTPS only. Starts at 30 days; raise to 31536000 once confirmed working.
+  Header always set Strict-Transport-Security "max-age=2592000"
+
+  # Switch off device features the site does not use
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Content Security Policy: add a host here before using a new external script, image, font or embed
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.bd; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 </IfModule>
 
 # Block access to hidden files (.git, .env, .cpanel.yml)

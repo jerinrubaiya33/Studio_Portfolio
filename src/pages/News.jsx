@@ -83,6 +83,18 @@ export default function EventRegistration() {
     <div className="bg-[#1c1c1c] text-[#EFECE6] min-h-screen selection:bg-[#D9A08B]/30 selection:text-[#FFF] overflow-x-hidden">
       <Helmet>
         <title>Before You Build | Seminar Registration - Studio DNA</title>
+        <meta
+          name="description"
+          content="Before You Build, a Studio DNA seminar: plan smarter, build better and avoid costly blind spots before construction starts."
+        />
+        <link rel="canonical" href="https://sdnabd.com/news" />
+        <meta property="og:title" content="Before You Build | Seminar Registration - Studio DNA" />
+        <meta
+          property="og:description"
+          content="Before You Build, a Studio DNA seminar: plan smarter, build better and avoid costly blind spots before construction starts."
+        />
+        <meta property="og:url" content="https://sdnabd.com/news" />
+        <meta property="og:type" content="website" />
       </Helmet>
 
       {/* Main Editorial Canvas */}
