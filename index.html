@@ -6,14 +6,16 @@
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="apple-touch-icon" href="/logo.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <!-- Primary Brand & Local SEO Meta Tags -->
   <title>Studio DNA — Architecture, Interior & Engineering Design Firm in Dhaka</title>
-  <!-- description & canonical are rendered per route by <Helmet> (src/pages) -->
+  <meta name="description"
+    content="Studio DNA is an architecture, interior design, engineering, and turnkey construction studio in Dhaka, Bangladesh, delivering residential, commercial, and hospitality spaces."
+    data-rh="true" />
+  <link rel="canonical" href="https://sdnabd.com/" data-rh="true" />
 
   <!-- Geo-Targeting & Search Relevance -->
-  <meta name="keywords"
-    content="Studio DNA, Studio DNA BD, Architecture firm Bangladesh, Interior design Dhaka, Engineering consultation, Turnkey construction Bangladesh" />
   <meta name="geo.region" content="BD-13" />
   <meta name="geo.placename" content="Dhaka" />
   <meta name="geo.position" content="23.8103;90.4125" />
@@ -22,7 +24,7 @@
   <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="x-GZtzpwnXVtM8ZRHD1omIg83cJ1JUlO6FiFsMGAEXU" />
 
-<!-- Google Analytics 4 -->
+  <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2HV23HCNXX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -31,8 +33,7 @@
     gtag('config', 'G-2HV23HCNXX');
   </script>
 
-
-  <!-- Open Graph / Social Media Meta Tags (Facebook, LinkedIn, WhatsApp) -->
+  <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:site_name" content="Studio DNA" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sdnabd.com/" />
@@ -52,7 +53,7 @@
   <!-- Mobile Theme Styling -->
   <meta name="theme-color" content="#09090b" />
 
-  <!-- Performance Preconnects for Core Web Vitals (Speed = Better SEO Rank) -->
+  <!-- Performance Preconnects for Core Web Vitals -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -70,9 +71,12 @@
     "logo": "https://sdnabd.com/logo.png",
     "image": "https://sdnabd.com/logo.png",
     "description": "Studio DNA provides comprehensive services in architecture, planning, engineering, interior, and landscape design for public and private sectors in Bangladesh.",
+    "telephone": "+880-1313-711661",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "YOUR_EXACT_GBP_STREET_ADDRESS",
       "addressLocality": "Dhaka",
+      "postalCode": "YOUR_POSTAL_CODE",
       "addressCountry": "BD"
     },
     "geo": {
@@ -81,10 +85,16 @@
       "longitude": 90.4125
     },
     "priceRange": "$$$",
-    "areaServed": {
-      "@type": "Country",
-      "name": "Bangladesh"
-    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Dhaka"
+      },
+      {
+        "@type": "Country",
+        "name": "Bangladesh"
+      }
+    ],
     "sameAs": [
       "https://www.facebook.com/studio.dna.bd"
     ]
