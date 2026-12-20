@@ -24,7 +24,7 @@ const allProjects = [
   {
     id: "bangladesh-eye-hospital",
     title: "Bangladesh Eye Hospital",
-    location: "Uttara, Dhaka",
+    location: "Dhanmondhi, Dhaka",
     area: "1.5 Acre",
     timeline: "2023",
     image: HospitalImg,
@@ -40,7 +40,7 @@ const allProjects = [
   {
     id: "jb-apartment",
     title: "JB Apartment",
-    location: "Tarabo, Kachpur, Narayangonj",
+    location: "Madhabdi, Narsingdi",
     area: "12,000 Sqft",
     timeline: "2021–Present",
     image: InteriorLobby,
@@ -48,7 +48,7 @@ const allProjects = [
   {
     id: "sushi-samurai",
     title: "Sushi Samurai",
-    location: "Gulshan, Dhaka",
+    location: "Banani, Dhaka",
     area: "4,500 Sqft",
     timeline: "2023",
     image: InteriorRestaurant,

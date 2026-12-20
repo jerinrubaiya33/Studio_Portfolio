@@ -263,7 +263,7 @@ function ProjectDetails() {
                     Project Overview
                   </h2>
                   <p className="mt-4 sm:mt-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
-                    Set on a 10-katha site, this 2,000 sq ft cottage features a living space, attached bathroom and 
+                    Set on a 10-katha site, this 2,000 sq ft cottage features a living space, attached bathroom and
                     <br className="hidden sm:block" />
                     Studio DNA’s recorded scope included structural design, construction and supervision.
                   </p>
@@ -381,7 +381,7 @@ function ProjectDetails() {
                   <p className="mt-4 sm:mt-0 sm:ml-0 sm:text-left sm:pr-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
                     The brief called for a corporate office. The design
                     <br className="hidden sm:block" />
-                     concept was to create a bright space that feels wider.
+                    concept was to create a bright space that feels wider.
                   </p>
                 </div>
               </div>
@@ -415,9 +415,9 @@ function ProjectDetails() {
                     Materials and Distinctive Feature
                   </h2>
                   <p className="mt-4 sm:mt-0 sm:ml-0 sm:text-left sm:pr-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
-                    The database lists gypsum board, board finishes, HPL and glass. It also 
+                    The database lists gypsum board, board finishes, HPL and glass. It also
                     <br className="hidden sm:block" />
-                   includes “Meta Ceiling”; confirm this material term before publishing.
+                    includes “Meta Ceiling”; confirm this material term before publishing.
                   </p>
                 </div>
               </div>
@@ -441,7 +441,7 @@ function ProjectDetails() {
             </div>
           )}
 
-         {project.id === "simin-complex" && (
+          {project.id === "simin-complex" && (
             <div className="max-w-3xl mt-10 sm:mt-12 space-y-8 sm:space-y-10">
               <div className="max-w-xl flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-8 ml-0 sm:-ml-150">
                 <span className="w-10 sm:w-16 sm:flex-shrink-0 text-left font-mono font-bold text-[#D9A08B]/50 
@@ -455,7 +455,7 @@ function ProjectDetails() {
                     Project Overview
                   </h2>
                   <p className="mt-4 sm:mt-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
-                    The 6-bedroom home has a recorded built-up area of  
+                    The 6-bedroom home has a recorded built-up area of
                     <br className="hidden sm:block" />
                     3,000 sqft on a  10-katha site.  Studio DNA’s scope included architecture, structural design, construction and supervision.
                   </p>
@@ -510,7 +510,7 @@ function ProjectDetails() {
                     Challenge and execution
                   </h2>
                   <p className="mt-4 sm:mt-0 sm:ml-0 sm:text-left sm:pr-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
-                    The project required fast construction while managing quality and cost. 
+                    The project required fast construction while managing quality and cost.
                   </p>
                 </div>
               </div>
@@ -533,7 +533,7 @@ function ProjectDetails() {
                   <p className="mt-4 sm:mt-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
                     The cottage is set on a 12-katha site, with a built-up area
                     <br className="hidden sm:block" />
-                  of 1,250 sq ft and two rooms. Studio DNA’s recorded scope included structural design, construction, supervision and furniture supply.
+                    of 1,250 sq ft and two rooms. Studio DNA’s recorded scope included structural design, construction, supervision and furniture supply.
                   </p>
                 </div>
               </div>
@@ -571,7 +571,7 @@ function ProjectDetails() {
                   <p className="mt-4 sm:mt-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
                     Large glazing and an extended roof support daylight
                     <br className="hidden sm:block" />
-                    and natural ventilation. 
+                    and natural ventilation.
                   </p>
                 </div>
               </div>
@@ -587,9 +587,9 @@ function ProjectDetails() {
                     Materials and Distinctive Feature
                   </h2>
                   <p className="mt-4 sm:mt-0 sm:ml-0 sm:text-left sm:pr-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
-                    Wood and metal are listed as the main materials. The use of 
+                    Wood and metal are listed as the main materials. The use of
                     <br className="hidden sm:block" />
-                  local materials is the feature highlighted by the design team.
+                    local materials is the feature highlighted by the design team.
                   </p>
                 </div>
               </div>
@@ -687,7 +687,7 @@ function ProjectDetails() {
                   <p className="mt-4 sm:mt-0 sm:ml-0 sm:text-left sm:pr-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
                     RCC, brick and metal are listed as materials. Brick jali work and exposed
                     <br className="hidden sm:block" />
-                     brick fins contribute to the project's character; stamped concrete flooring is the feature highlighted by the design team.
+                    brick fins contribute to the project's character; stamped concrete flooring is the feature highlighted by the design team.
                   </p>
                 </div>
               </div>
@@ -711,7 +711,7 @@ function ProjectDetails() {
             </div>
           )}
 
-          {project.id === "salton-pharmaceuticals" && ( 
+          {project.id === "salton-pharmaceuticals" && (
             <div className="max-w-3xl mt-10 sm:mt-12 space-y-8 sm:space-y-10">
               <div className="max-w-xl flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-8 ml-0 sm:-ml-150">
                 <span className="w-10 sm:w-16 sm:flex-shrink-0 text-left font-mono font-bold text-[#D9A08B]/50 
@@ -811,7 +811,7 @@ function ProjectDetails() {
           )}
 
 
-          {project.id === "pebbles-showroom" && ( 
+          {project.id === "pebbles-showroom" && (
             <div className="max-w-3xl mt-10 sm:mt-12 space-y-8 sm:space-y-10">
               <div className="max-w-xl flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-8 ml-0 sm:-ml-150">
                 <span className="w-10 sm:w-16 sm:flex-shrink-0 text-left font-mono font-bold text-[#D9A08B]/50 
@@ -846,7 +846,7 @@ function ProjectDetails() {
                   <p className="mt-4 sm:mt-0 sm:ml-0 sm:text-left sm:pr-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
                     The brief called for an open clothing store with broad visibility. The concept
                     <br className="hidden sm:block" />
-                     is recorded as creating a standout presence within the urban fabric.
+                    is recorded as creating a standout presence within the urban fabric.
                   </p>
                 </div>
               </div>
@@ -863,7 +863,7 @@ function ProjectDetails() {
                     Design Response
                   </h2>
                   <p className="mt-4 sm:mt-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
-                    Large glazing, an extended roof, exposed brick fins and generous ceiling height shape the storefront. Daylighting, 
+                    Large glazing, an extended roof, exposed brick fins and generous ceiling height shape the storefront. Daylighting,
                     <br className="hidden sm:block" />
                     heat reduction and rainwater management are also listed as design considerations.
                   </p>
@@ -900,7 +900,7 @@ function ProjectDetails() {
                     Challenge and Execution
                   </h2>
                   <p className="mt-4 sm:mt-0 text-sm sm:text-base lg:text-lg text-white font-light leading-relaxed">
-                    Work-hour management and PEB construction management 
+                    Work-hour management and PEB construction management
                   </p>
                 </div>
               </div>

@@ -19,10 +19,15 @@ import HospitalImg from "../assets/hospital(1).jpg";
 
 import InteriorLobby from "../assets/jb.jpg";
 
+
+//Sushi Samurai
 import InteriorRestaurant from "../assets/sushi.jpg";
 import Sushi1 from "../assets/sushi-samurai-seating-02.webp";
-import Sushi2 from "../assets/sushi-samurai-interior-01.webp";
+import Sushi2 from "../assets/sushi-samurai-seating-03.webp";
 import Sushi3 from "../assets/sushi2.jpg";
+import Sushi4 from "../assets/sushi-samurai-seating-04.jpg";
+import Sushi5 from "../assets/sushi-samurai-seating-5.webp";
+import Sushi6 from "../assets/sushi-samurai-seating-10.webp";
 
 import AKM from "../assets/akm.jpg";
 import Pavillion from "../assets/pavillion_20.png";
@@ -213,7 +218,7 @@ export const projects = [
     type: "Exterior",
     category: "Hospital",
     title: "Bangladesh Eye Hospital",
-    location: "Uttara, Dhaka",
+    location: "Dhanmondhi, Dhaka",
     area: "1.5 Acre",
     year: "2023",
     image: HospitalImg,
@@ -258,7 +263,7 @@ export const projects = [
     type: "Interior",
     category: "Residential",
     title: "JB Apartment",
-    location: "Dhaka",
+    location: "Madhabdi, Narsingdi",
     area: "12,000 Sqft",
     year: "2021-Present",
     image: InteriorLobby,
@@ -273,11 +278,11 @@ export const projects = [
     type: "Interior",
     category: "Restaurant",
     title: "Sushi Samurai",
-    location: "Gulshan, Dhaka",
+    location: "Banani, Dhaka",
     area: "4,500 Sqft",
     year: "2023",
     image: InteriorRestaurant,
-    images: [InteriorRestaurant, Sushi1, Sushi2, Sushi3],
+    images: [InteriorRestaurant, Sushi3, Sushi4, Sushi6, Sushi1, Sushi5 , Sushi2],
     summary:
       "A restaurant interior designed around intimate seating, crafted surfaces, and strong hospitality rhythm.",
     description:
