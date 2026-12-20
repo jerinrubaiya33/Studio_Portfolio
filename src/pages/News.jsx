@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import SeoHead from "../seo/SeoHead";
+import { pageSeo } from "../seo/pages";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Loader2 } from "lucide-react";
 import bannerImage from "../assets/exterior.jpg";
@@ -81,21 +82,7 @@ export default function EventRegistration() {
 
   return (
     <div className="bg-[#1c1c1c] text-[#EFECE6] min-h-screen selection:bg-[#D9A08B]/30 selection:text-[#FFF] overflow-x-hidden">
-      <Helmet>
-        <title>Before You Build | Seminar Registration - Studio DNA</title>
-        <meta
-          name="description"
-          content="Before You Build, a Studio DNA seminar: plan smarter, build better and avoid costly blind spots before construction starts."
-        />
-        <link rel="canonical" href="https://sdnabd.com/news" />
-        <meta property="og:title" content="Before You Build | Seminar Registration - Studio DNA" />
-        <meta
-          property="og:description"
-          content="Before You Build, a Studio DNA seminar: plan smarter, build better and avoid costly blind spots before construction starts."
-        />
-        <meta property="og:url" content="https://sdnabd.com/news" />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <SeoHead seo={pageSeo("/news")} />
 
       {/* Main Editorial Canvas */}
       <main className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-28 sm:pt-34 lg:pt-38 pb-20 sm:pb-28 lg:pb-32 space-y-16 sm:space-y-20 lg:space-y-24">

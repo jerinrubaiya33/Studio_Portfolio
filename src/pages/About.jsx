@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { services as allServices } from "../data/servicesData";
 import { ArrowUp, ArrowRight } from "lucide-react";
 import archVideo from "../assets/arch.mp4";
 
@@ -16,6 +16,12 @@ const useIsMobile = () => {
     return () => mq.removeEventListener("change", handler);
   }, []);
   return isMobile;
+};
+
+// Link each listed service to its own page
+const serviceLink = (label) => {
+  const hit = allServices.find((s) => s.name.toLowerCase() === label.toLowerCase());
+  return hit ? `/services/${hit.slug}` : "/services";
 };
 
 const corePillars = [
@@ -50,7 +56,7 @@ const corePillars = [
     points: [
       "Local supply",
       "Imported supply",
-      "Sourcing",
+      "Sourcing and indenting",
     ],
     linkText: "Explore More Supply",
     to: "/services",
@@ -175,6 +181,10 @@ const About = () => {
                 One connected practice, coordinating ideas, engineering,
                 execution and sourcing.
               </p>
+              <p className="mt-4 text-base sm:text-xl font-serif text-left leading-relaxed text-[#ffffff]/90">
+                Studio DNA is an architecture and interior design studio in Dhaka, Bangladesh,
+                offering architectural and engineering design, approvals, construction and material supply.
+              </p>
             </div>
           </div>
 
@@ -206,7 +216,12 @@ const About = () => {
                         {pillar.points.map((point, i) => (
                           <li key={i} className="flex items-center gap-3">
                             <span className="w-2 h-2 rounded-full bg-[#A84E32] shrink-0" />
-                            <span>{point}</span>
+                            <Link
+                              to={serviceLink(point)}
+                              className="transition-colors duration-300 hover:text-[#D9A08B]"
+                            >
+                              {point}
+                            </Link>
                           </li>
                         ))}
                       </ul>
@@ -359,10 +374,6 @@ const About = () => {
       >
         <ArrowUp size={16} />
       </button>
-
-      <Helmet>
-        <title>About Us — Studio DNA</title>
-      </Helmet>
     </>
   );
 };

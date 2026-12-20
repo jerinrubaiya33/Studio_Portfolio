@@ -1,6 +1,5 @@
 //35483f
 import React, { useState } from 'react';
-import { Helmet } from "react-helmet-async";
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -17,10 +16,10 @@ export default function Philosophy() {
             STUDIO PHILOSOPHY
           </span>
 
-          <h1 className="text-3xl sm:text-5xl md:text-5xl lg:text-5xl font-semibold font-sans tracking-tight
+          <h2 className="text-3xl sm:text-5xl md:text-5xl lg:text-5xl font-semibold font-sans tracking-tight
            leading-[1.15] sm:leading-[1.1] max-w-3xl text-white">
             &ldquo;Decoding Nature &amp; Architecture through Creativity&rdquo;
-          </h1>
+          </h2>
         </div>
 
         {/* Bottom Section */}
@@ -53,10 +52,6 @@ export default function Philosophy() {
         </div>
 
       </main>
-
-      <Helmet>
-        <title>Studio Philosophy — Decoding Nature &amp; Architecture | Studio DNA</title>
-      </Helmet>
     </div>
   );
 }

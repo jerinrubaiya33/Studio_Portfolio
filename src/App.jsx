@@ -1,4 +1,4 @@
-import { Component, useEffect } from 'react';
+import { Component, Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import './App.css';
 import Navbar from './components/Navbar';
@@ -8,18 +8,46 @@ import Landing from './pages/Landing';
 import Project from './pages/Project';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import FullProject from './pages/FullProject';
-import ProjectDetails from './components/ProjectDetails';
 import LoadingScreen from './components/LoadingScreen';
-import News from './pages/News';
-import Studio from './pages/Studio';
-import Services from './pages/Services';
-import ContactPage from './pages/ContactPage';
 import CTASection from './pages/CTA';
-import CTA_Full from './pages/CTA_Full';
 import Clients from './pages/Clients';
 import Philosophy from './pages/Philoshopy';
 import { Helmet } from 'react-helmet-async';
+import SeoHead from './seo/SeoHead';
+import { pageSeo } from './seo/pages';
+
+// Pages other than the home page load their code when first visited, so the first visit
+// downloads less. Each loader is also called once the browser is idle (see prefetchPages),
+// so by the time a visitor clicks, the code is usually already there.
+const loaders = {
+  FullProject: () => import('./pages/FullProject'),
+  ProjectDetails: () => import('./components/ProjectDetails'),
+  News: () => import('./pages/News'),
+  Studio: () => import('./pages/Studio'),
+  Services: () => import('./pages/Services'),
+  ServiceDetail: () => import('./pages/ServiceDetail'),
+  ContactPage: () => import('./pages/ContactPage'),
+  CTA_Full: () => import('./pages/CTA_Full'),
+  NotFound: () => import('./pages/NotFound'),
+};
+const FullProject = lazy(loaders.FullProject);
+const ProjectDetails = lazy(loaders.ProjectDetails);
+const News = lazy(loaders.News);
+const Studio = lazy(loaders.Studio);
+const Services = lazy(loaders.Services);
+const ServiceDetail = lazy(loaders.ServiceDetail);
+const ContactPage = lazy(loaders.ContactPage);
+const CTA_Full = lazy(loaders.CTA_Full);
+const NotFound = lazy(loaders.NotFound);
+
+function prefetchPages() {
+  const run = () => Object.values(loaders).forEach((load) => load().catch(() => {}));
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 6000 });
+  else setTimeout(run, 3000);
+}
+
+// Dark screen (the site's background) while a page's code arrives, so nothing flashes white
+const PageFallback = () => <div className="min-h-screen w-full bg-[#1c1c1c]" aria-hidden="true" />;
 
 // Catches any runtime error in the app so the user never sees a blank page
 class ErrorBoundary extends Component {
@@ -138,6 +166,7 @@ const InteriorPortfolio = () => (
 
 const MainLandingPage = () => (
   <>
+    <h1 className="sr-only">Studio DNA — Architecture &amp; Interior Design Studio in Dhaka, Bangladesh</h1>
     <div id="top" />
     <div id="about" className="scroll-mt-0">
       <About />
@@ -151,57 +180,39 @@ const MainLandingPage = () => (
     <div id="contact" className="scroll-mt-0">
       <Contact />
     </div>
-    <Helmet>
-      <title>Studio DNA — Architecture, Interior & Engineering Design Firm in Dhaka</title>
-      <meta
-        name="description"
-        content="Studio DNA is a premier architecture, planning, engineering, interior, and landscape design firm providing turnkey project solutions in Dhaka and across Bangladesh."
-      />
-      <link rel="canonical" href="https://sdnabd.com/" />
-      <meta property="og:title" content="Studio DNA — Architecture, Interior & Engineering Design" />
-      <meta
-        property="og:description"
-        content="Comprehensive services in architecture, planning, engineering, interior, and landscape design for public and private sectors."
-      />
-      <meta property="og:url" content="https://sdnabd.com/" />
-      <meta property="og:type" content="website" />
-    </Helmet>
+    <SeoHead seo={pageSeo('/')} />
   </>
 );
 
 function AppContent() {
   const location = useLocation();
-  const isFullProjectPage = location.pathname === '/projects';
+  useEffect(prefetchPages, []);
   const isProjectDetailsPage = location.pathname.startsWith('/projects/');
-  const isStudioPage = location.pathname === '/studio';
-  const isServicesPage = location.pathname === '/services';
-  const isNewsPage = location.pathname === '/news';
-  const isContactPage = location.pathname === '/contact';
-  const isCTA_FullPage = location.pathname === '/cta';
+  // The home-page slider shows on the home page and the two placeholder portfolio pages only
+  const showHeroSlider = ['/', '/exterior-portfolio', '/interior-portfolio'].includes(location.pathname);
 
   return (
     <ErrorBoundary>
       <ScrollToTop />
       {!isProjectDetailsPage && <HeaderNav />}
-      {!isFullProjectPage &&
-        !isStudioPage &&
-        !isServicesPage &&
-        !isNewsPage &&
-        !isContactPage &&
-        !isCTA_FullPage && <Navbar />}
+      {showHeroSlider && <Navbar />}
 
+      <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route path="/" element={<MainLandingPage />} />
         <Route path="/projects" element={<FullProject />} />
         <Route path="/projects/:id" element={<ProjectDetails />} />
         <Route path="/studio" element={<Studio />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/news" element={<News />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/exterior-portfolio" element={<ExteriorPortfolio />} />
         <Route path="/interior-portfolio" element={<InteriorPortfolio />} />
         <Route path="/cta" element={<CTA_Full />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </ErrorBoundary>
   );
 }

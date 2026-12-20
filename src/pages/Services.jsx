@@ -6,7 +6,10 @@ import buildImg from "../assets/buildImg.png";
 import supplyImg from "../assets/supplyImg.avif";
 import CTASection from "./CTA";
 import Footer from "./Footer";
-import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import SeoHead from "../seo/SeoHead";
+import { pageSeo } from "../seo/pages";
+import { serviceCatalog } from "../data/servicesData";
 
 const Reveal = ({ children, delay = 0, className = "" }) => {
   const ref = useRef(null);
@@ -51,60 +54,15 @@ const Reveal = ({ children, delay = 0, className = "" }) => {
   );
 };
 
-const corePillars = [
-  {
-    num: "01",
-    title: "Design",
-    image: designImg,
-    subtitle:
-      "Architecture and specialist design coordinated as one system — from first sketch to approval.",
-    items: [
-      "Architectural design",
-      "Structural design",
-      "Mechanical design",
-      "Electrical design",
-      "Plumbing design",
-      "HVAC design",
-      "Fire design",
-      "Graphics & visualisation",
-      "Authority approval",
-      "Special approval",
-      "Green building certification",
-      "Feasibility reports",
-    ],
-  },
-  {
-    num: "02",
-    title: "Build",
-    image: buildImg,
-    subtitle:
-      "Construction, fit-out and delivery executed across varied structural systems with rigorous supervision.",
-    items: [
-      "RCC and masonry structures",
-      "Prefabricated & metal structures",
-      "Composite structures",
-      "Wooden and bamboo structures",
-      "Rammed-earth structures",
-      "Interior fit-out",
-      "Landscape construction",
-      "Project management",
-      "Legal & documentation services",
-    ],
-  },
-  {
-    num: "03",
-    title: "Supply",
-    image: supplyImg,
-    subtitle:
-      "Material and product sourcing connected directly to project delivery — local and imported.",
-    items: [
-      "Local supply",
-      "Imported supply",
-      "Sourcing",
-      "Indenting",
-    ],
-  },
-];
+const pillarImages = { design: designImg, build: buildImg, supply: supplyImg };
+
+const corePillars = serviceCatalog.map((group, i) => ({
+  num: String(i + 1).padStart(2, "0"),
+  title: group.name,
+  image: pillarImages[group.id],
+  subtitle: group.intro,
+  items: group.services,
+}));
 
 const Services = () => {
   const navigate = useNavigate();
@@ -160,14 +118,18 @@ const Services = () => {
                   </span>
                 </button>
 
-                <h2 className="font-mono text-2xl sm:text-xl sm:mt-20 md:text-3xl lg:text-3xl xl:text-3xl font-extrabold leading-tight whitespace-nowrap
+                <h1 className="font-mono text-2xl sm:text-xl sm:mt-20 md:text-3xl lg:text-3xl xl:text-3xl font-extrabold leading-tight whitespace-nowrap
                    text-[#FFFFFF]">
                   Design · Build · Supply
-                </h2>
+                </h1>
 
               </div>
 
             </div>
+            <p className="mt-5 mb-8 max-w-2xl font-mono text-xs sm:text-sm leading-relaxed text-gray-300 sm:pl-14">
+              Studio DNA is an architecture, interior design and engineering studio in Dhaka, Bangladesh.
+              Choose any service below to see what it covers.
+            </p>
           </Reveal>
 
           <div className="divide-y divide-gray-300/80 border-b border-t border-gray-300/80">
@@ -205,12 +167,17 @@ const Services = () => {
 
                     <ul className="divide-y divide-gray-300/80 border-b border-t border-gray-300/80">
 
-                      {item.items.map((service, serviceIndex) => (
+                      {item.items.map((service) => (
                         <li
-                          key={`${item.num}-${serviceIndex}`}
-                          className="py-2.5 sm:py-3 px-1 sm:px-2 font-mono text-[11px] sm:text-xs md:text-base font-semibold uppercase tracking-wide text-white"
+                          key={service.slug}
+                          className="font-mono text-[11px] sm:text-xs md:text-base font-semibold uppercase tracking-wide text-white"
                         >
-                          {service}
+                          <Link
+                            to={`/services/${service.slug}`}
+                            className="block py-2.5 sm:py-3 px-1 sm:px-2 transition-colors duration-300 hover:text-[#D9A08B]"
+                          >
+                            {service.name}
+                          </Link>
                         </li>
                       ))}
 
@@ -241,22 +208,7 @@ const Services = () => {
       <CTASection />
       <Footer />
 
-      {/* Rendered last so the page tags win over section-level ones */}
-      <Helmet>
-        <title>Services — Design, Build & Supply | Studio DNA</title>
-        <meta
-          name="description"
-          content="Architecture, interior design, engineering, landscape, construction and supply — integrated services delivered by Studio DNA across Bangladesh."
-        />
-        <link rel="canonical" href="https://sdnabd.com/services" />
-        <meta property="og:title" content="Services — Design, Build & Supply | Studio DNA" />
-        <meta
-          property="og:description"
-          content="Architecture, interior design, engineering, landscape, construction and supply — integrated services delivered by Studio DNA across Bangladesh."
-        />
-        <meta property="og:url" content="https://sdnabd.com/services" />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <SeoHead seo={pageSeo("/services")} />
     </main>
   );
 };

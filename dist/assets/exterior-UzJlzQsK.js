@@ -1,0 +1,1 @@
+var e=`/assets/exterior-CiHYVFDf.jpg`;export{e as t};

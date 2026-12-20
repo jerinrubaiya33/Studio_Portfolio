@@ -2,7 +2,9 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
-import { Helmet } from "react-helmet-async";
+import SeoHead from "../seo/SeoHead";
+import { projects as allProjects } from "../data/ProjectsData";
+import { pageSeo } from "../seo/pages";
 
 import Bashanta from "../assets/bashanta.png";
 import Kindergarten from "../assets/kindergarten.jpg";
@@ -544,7 +546,7 @@ function FullProject() {
                   >
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={`${String(project.title).trim()}${project.location ? ", " + String(project.location).trim() : ""} — Studio DNA project`}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                     />
@@ -656,7 +658,7 @@ function FullProject() {
                           <div className={`w-2/5 shrink-0 rounded-lg overflow-hidden ${isDark ? 'bg-[#2a2a2a]' : 'bg-neutral-100'}`}>
                             <img
                               src={project.image}
-                              alt={project.title}
+                              alt={`${String(project.title).trim()}${project.location ? ", " + String(project.location).trim() : ""} — Studio DNA project`}
                               loading="lazy"
                               className="w-full h-full object-cover"
                             />
@@ -699,7 +701,7 @@ function FullProject() {
                         <div className="w-1/2 h-full overflow-hidden">
                           <img
                             src={project.image}
-                            alt={project.title}
+                            alt={`${String(project.title).trim()}${project.location ? ", " + String(project.location).trim() : ""} — Studio DNA project`}
                             loading="lazy"
                             className="w-full h-full object-cover"
                           />
@@ -732,21 +734,7 @@ function FullProject() {
       </div>
 
       {/* Rendered last so the page tags win over section-level ones */}
-      <Helmet>
-        <title>Projects — Architecture, Interior & Engineering Portfolio | Studio DNA</title>
-        <meta
-          name="description"
-          content="Browse completed and ongoing architecture, interior, landscape and engineering projects by Studio DNA — resorts, villas, hospitals, campuses and more across Bangladesh."
-        />
-        <link rel="canonical" href="https://sdnabd.com/projects" />
-        <meta property="og:title" content="Projects — Architecture, Interior & Engineering Portfolio | Studio DNA" />
-        <meta
-          property="og:description"
-          content="Browse completed and ongoing architecture, interior, landscape and engineering projects by Studio DNA — resorts, villas, hospitals, campuses and more across Bangladesh."
-        />
-        <meta property="og:url" content="https://sdnabd.com/projects" />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <SeoHead seo={pageSeo("/projects", { projects: allProjects })} />
     </div>
   );
 }

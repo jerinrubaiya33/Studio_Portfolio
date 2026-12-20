@@ -19,6 +19,12 @@
 # ==============================================================================
 <IfModule mod_rewrite.c>
   RewriteRule ^index\.html$ - [L]
+
+  # Main, service and project pages: serve the copy with its own title, description and structured data
+  # (built by scripts/prerender.mjs into _seo/). If no copy exists, fall through to the app.
+  RewriteCond %{DOCUMENT_ROOT}/_seo/$1.html -f
+  RewriteRule ^((?:projects|services)/[^/]+|projects|services|studio|contact|news)/?$ /_seo/$1.html [L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-l

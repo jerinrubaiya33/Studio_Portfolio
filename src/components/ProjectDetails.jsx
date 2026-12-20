@@ -6,6 +6,8 @@ import { fullProjects } from "../pages/FullProject";
 import { useTheme } from "../contexts/ThemeContext";
 import CTASection from "../pages/CTA";
 import { Helmet } from "react-helmet-async";
+import { SITE, projectSeo } from "../seo/projectSeo";
+import SeoHead from "../seo/SeoHead";
 
 function StoryBlock({ title, text }) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -126,9 +128,14 @@ function ProjectDetails() {
     );
   }
 
+  const seo = projectSeo(
+    project,
+    galleryImages.map((u) => new URL(u, SITE).href).filter((u) => u.startsWith("http"))
+  );
+
   /* MAIN PROJECT DETAILS VIEW */
   return (
-    <div
+    <main
       ref={scrollContainerRef}
       className="fixed inset-0  z-[999] w-full h-full overflow-y-auto overflow-x-hidden font-mono 
       selection:bg-[#D9A08B] selection:text-white transition-colors duration-500"
@@ -201,7 +208,7 @@ function ProjectDetails() {
           {mainHeroImage && (
             <img
               src={mainHeroImage}
-              alt={project.title}
+              alt={seo.imageAlt}
               loading="lazy"
               className="w-full h-full object-cover rounded-none"
             />
@@ -941,7 +948,7 @@ function ProjectDetails() {
                     >
                       <img
                         src={img}
-                        alt={`${project.title} Gallery Item ${rowIdx * 3 + imgIdx + 1}`}
+                        alt={`${seo.name}, ${seo.place} — photo ${rowIdx * 3 + imgIdx + 2}`}
                         loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
@@ -982,7 +989,7 @@ function ProjectDetails() {
                 <div className="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/10] overflow-hidden rounded-sm transition-colors duration-500">
                   <img
                     src={item.image}
-                    alt={item.title}
+                    alt={`${String(item.title).trim()}${item.location ? ", " + String(item.location).trim() : ""} — Studio DNA project`}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -1019,32 +1026,10 @@ function ProjectDetails() {
         <Footer />
       </div>
 
-      {/* Rendered last so the page tags win over section-level ones */}
-      <Helmet>
-        <title>{`${project.title} — ${project.category || project.type || "Project"} | Studio DNA`}</title>
-        <meta
-          name="description"
-          content={
-            project.summary ||
-            `${project.title} by Studio DNA — a ${project.category || project.type || "design"} project in ${project.location}.`
-          }
-        />
-        <link rel="canonical" href={`https://sdnabd.com/projects/${project.id}`} />
-        <meta
-          property="og:title"
-          content={`${project.title} — ${project.category || project.type || "Project"} | Studio DNA`}
-        />
-        <meta
-          property="og:description"
-          content={
-            project.summary ||
-            `${project.title} by Studio DNA — a ${project.category || project.type || "design"} project in ${project.location}.`
-          }
-        />
-        <meta property="og:url" content={`https://sdnabd.com/projects/${project.id}`} />
-        <meta property="og:type" content="article" />
-      </Helmet>
-    </div>
+      {/* Rendered last so the page tags win over section-level ones.
+          Same tags are written into the HTML at build time (scripts/prerender.mjs). */}
+      <SeoHead seo={seo} />
+    </main>
   );
 }
 

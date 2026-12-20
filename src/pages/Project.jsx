@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
@@ -132,7 +131,7 @@ function ProjectCard({ project, index }) {
         <div className={`w-full z-10 ${layout.aspect} overflow-hidden mb-3 relative rounded-sm`}>
           <img
             src={project.image}
-            alt={project.title}
+            alt={`${String(project.title).trim()}${project.location ? ", " + String(project.location).trim() : ""} — Studio DNA project`}
             loading="lazy"
             className="w-full h-full text-white object-cover group-hover:scale-108 transition-all duration-700 ease-out"
           />
@@ -181,9 +180,9 @@ function Project() {
         className="mb-10 sm:mb-14 md:mb-16 mt-0 sm:mt-20 md:mt-0 border-b pb-5 sm:pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 border-white/20"
       >
         <div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl mt-10 sm:mt-15 lg:text-5xl mb-2 sm:mb-3 font-normal font-mono tracking-tight sm:tracking-[0.1rem] leading-none uppercase transition-colors duration-500 text-white">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl mt-10 sm:mt-15 lg:text-5xl mb-2 sm:mb-3 font-normal font-mono tracking-tight sm:tracking-[0.1rem] leading-none uppercase transition-colors duration-500 text-white">
             Portfolio
-          </h1>
+          </h2>
         </div>
 
         <p className="max-w-md uppercase font-mono mt-2 sm:mt-3 text-sm sm:text-base md:text-lg leading-relaxed transition-colors duration-500 text-white/90">
@@ -217,10 +216,6 @@ function Project() {
           </button>
         </Link>
       </div>
-
-      <Helmet>
-        <title>Selected Projects — Studio DNA</title>
-      </Helmet>
     </section>
   );
 }
