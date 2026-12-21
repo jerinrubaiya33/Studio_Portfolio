@@ -44,7 +44,7 @@ const Reveal = ({ children, delay = 0, className = "" }) => {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-[2000ms] ease-out ${visible
+      className={`tv-reveal transition-all duration-[2000ms] ease-out ${visible
           ? "translate-y-0 opacity-100"
           : "translate-y-8 opacity-0"
         } ${className}`}
@@ -118,7 +118,7 @@ const Services = () => {
                   </span>
                 </button>
 
-                <h1 className="font-mono text-2xl sm:text-xl sm:mt-20 md:text-3xl lg:text-3xl xl:text-3xl font-extrabold leading-tight whitespace-nowrap
+                <h1 className="tv-page-title font-mono text-2xl sm:text-xl sm:mt-20 md:text-3xl lg:text-3xl xl:text-3xl font-extrabold leading-tight whitespace-nowrap
                    text-[#FFFFFF]">
                   Design · Build · Supply
                 </h1>
@@ -126,7 +126,7 @@ const Services = () => {
               </div>
 
             </div>
-            <p className="mt-5 mb-8 max-w-2xl font-mono text-xs sm:text-sm leading-relaxed text-gray-300 sm:pl-14">
+            <p className="tv-lead mt-5 mb-8 max-w-2xl font-mono text-xs sm:text-sm leading-relaxed text-gray-300 sm:pl-14">
               Studio DNA is an architecture, interior design and engineering studio in Dhaka, Bangladesh.
               Choose any service below to see what it covers.
             </p>

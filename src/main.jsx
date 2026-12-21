@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './tv.css' // TV screens only; see the notes at the top of the file
 import App from './App.jsx'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { HelmetProvider } from 'react-helmet-async'

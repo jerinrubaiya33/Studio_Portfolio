@@ -209,7 +209,7 @@ function HeaderNav() {
 
       {/* FULLSCREEN MENU */}
       <div
-        className={`fixed inset-0 z-[60] h-[100dvh] w-full max-w-full overflow-x-hidden bg-cover bg-center 
+        className={`${isMenuOpen ? "" : "tv-menu-closed"} fixed inset-0 z-[60] h-[100dvh] w-full max-w-full overflow-x-hidden bg-cover bg-center 
           bg-no-repeat transition-all duration-700 ease-[cubic-bezier(0.85,0,0.15,1)] flex flex-col justify-between p-5 sm:p-8
           md:p-12 md:px-40 px-14 overflow-y-auto bg-[#2E3133] ${isMenuOpen
             ? "opacity-100 pointer-events-auto translate-y-0"

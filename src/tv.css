@@ -1,0 +1,79 @@
+/* ==========================================================================
+ * TV SCREENS ONLY
+ * Every rule starts with html.tv. That class is added by public/tv-init.js for TV
+ * browsers, very large screens, or ?tv=1. Phones, tablets and computers never get it,
+ * so nothing in this file can change how they look.
+ * ========================================================================== */
+@import "./tv-sizes.css";
+
+/* 1. SIZE. All text, spacing and widths are in rem, so growing the base size scales the
+      whole layout in proportion: 24px on a 1080p TV (1.5x), 48px on 4K, and the same
+      apparent size on TVs that report 960px or 1280px. */
+html.tv { font-size: clamp(12px, 1.25vw, 48px); }
+html.tv body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* 2. COLOUR AND CONTRAST. Read from across a room: deeper background, brighter text,
+      warmer accent. Same brand colours, a step richer. */
+html.tv {
+  --bg-primary: #24282d;
+  --bg-secondary: #2f343a;
+  --bg-tertiary: #1d2024;
+  --color-gray-200: #f3f4f6;
+  --color-gray-300: #e9ebef;
+  --color-gray-400: #d3d7de;
+  --color-neutral-400: #d4d4d4;
+  --color-neutral-500: #c4c4c4;
+}
+html.tv .bg-\[\#2E3133\]:not(:hover) { background-color: #23272c; }
+html.tv .bg-\[\#A84E32\]:not(:hover) { background-color: #b9502f; }
+html.tv .bg-\[\#315847\]:not(:hover) { background-color: #2c6a4e; }
+html.tv .bg-\[\#D9A08B\]:not(:hover) { background-color: #f0a585; }
+html.tv .text-\[\#D9A08B\]:not(:hover) { color: #f6ae8e; }
+html.tv .text-\[\#A3A19B\]:not(:hover) { color: #cbc8c0; }
+html.tv .border-\[\#D9A08B\]:not(:hover) { border-color: #f0a585; }
+
+/* Photographs: a little more colour and depth. Pictures that are deliberately grey or
+   dimmed keep their own treatment. */
+html.tv img:not([class*="grayscale"]):not([class*="brightness"]):not([class*="filter"]):not([src*="logo"]) {
+  filter: saturate(1.12) contrast(1.04);
+}
+
+/* 3. REMOTE CONTROL. Show clearly which item is selected. */
+html.tv a:focus-visible,
+html.tv button:focus-visible,
+html.tv input:focus-visible,
+html.tv select:focus-visible,
+html.tv textarea:focus-visible,
+html.tv [tabindex]:focus-visible {
+  outline: 0.2rem solid #ffc2a3 !important;
+  outline-offset: 0.2rem;
+}
+
+/* The closed menu is only transparent, so the remote could still select its hidden links */
+html.tv .tv-menu-closed { visibility: hidden; }
+
+/* 4. SCREEN EDGES. Many TVs crop a few percent off the edges (overscan). */
+html.tv header { padding-left: 1.5vw; padding-right: 1.5vw; }
+html.tv header img { margin-top: 1vh; }
+
+/* 5. SCROLL ANIMATIONS. TV remotes jump down the page and TV processors are slow, which
+      left whole sections blank while they faded in. Show them straight away. */
+html.tv .tv-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* 6. ICONS have fixed pixel sizes. */
+@media (min-width: 1700px) { html.tv svg.lucide { zoom: 1.4; } }
+@media (min-width: 3000px) { html.tv svg.lucide { zoom: 2.6; } }
+
+/* 7. LAYOUT. Places that stayed narrow or small on a wide screen. */
+@media (min-width: 64rem), (min-width: 960px) {
+  /* Contact: very wide side padding squeezed the map into the middle */
+  html.tv .lg\:px-94 { padding-left: 10rem; padding-right: 10rem; }
+  /* Studio: three partners in a five-column grid looked like thumbnails */
+  html.tv .md\:grid-cols-5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Services: page title and introduction were smaller than the section headings */
+html.tv .tv-page-title { font-size: 2.75rem; }
+html.tv .tv-lead { font-size: 1.125rem; max-width: 48rem; }
+
+/* 8. COMPATIBILITY. Fixed-width pop-ups follow the larger text. */
+html.tv .react-datepicker { zoom: 1.3; }
