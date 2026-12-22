@@ -12,7 +12,7 @@ export const BUSINESS = {
   phone: "+8801313711661",
   email: "info@sdnabd.com",
   address: {
-    street: "Suite 5, Level 1, Mannan Plaza, Bashundhara River View, Osudh Factory Mor, South Keraniganj",
+    street: "Suite 5, Level 1, Janani Mannan Plaza, Bashundhara River View, Osudh Factory Mor, South Keraniganj",
     locality: "Dhaka",
     postalCode: "1311",
     country: "BD",

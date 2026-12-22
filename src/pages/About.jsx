@@ -173,7 +173,8 @@ const About = () => {
 
           {/* Services Title & Statement Block */}
           <div className="relative w-full mt-2 lg:mt-30 mb-6 lg:mb-8">
-            <h2 className="static lg:absolute top-8 lg:left-40 text-3xl sm:text-4xl lg:text-4xl font-bold uppercase tracking-wider leading-snug mb-3 lg:mb-0 text-[#ffffff] font-sans">
+            <h2 className="static lg:absolute top-8 lg:left-40 text-3xl sm:text-4xl lg:text-4xl font-medium 
+            uppercase tracking-wider leading-snug mb-3 lg:mb-0 text-[#ffffff] font-sans">
               Our Services
             </h2>
             <div className="max-w-full lg:max-w-auto lg:ml-170 w-full lg:w-2/5">
@@ -289,7 +290,7 @@ const About = () => {
 
           {/* Ways of Working Title & Statement Block (Matching "Our Services") */}
           <div className="relative w-full mt-2 lg:mt-10 mb-6 lg:mb-8">
-            <h2 className="static lg:absolute top-2 lg:left-35 text-3xl sm:text-4xl lg:text-4xl font-bold uppercase tracking-wider
+            <h2 className="static lg:absolute top-2 lg:left-35 text-3xl sm:text-4xl lg:text-4xl font-medium uppercase tracking-wider
              leading-snug mb-3 lg:mb-0 text-[#ffffff] font-sans">
               Ways of Working
             </h2>

@@ -56,7 +56,7 @@ const offices = [
     tag: "THE STUDIO / KERANIGANJ",
     address: (
       <>
-        Suite 5, Level 1, Mannan Plaza
+        Suite 5, Level 1, Janani Mannan Plaza
         <br />
         Bashundhara River View
         <br />

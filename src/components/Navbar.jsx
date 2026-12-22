@@ -41,7 +41,7 @@ const projects = [
     id: 3,
     title: "AKM Restaurant & Convention Center",
     category: "Commercial Space",
-    location: "Banani, Dhaka",
+    location: "Gulshan, Dhaka",
     year: "2022-23",
     imgUrl: landscape3,
   },
