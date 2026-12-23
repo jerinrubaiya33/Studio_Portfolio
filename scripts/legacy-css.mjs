@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import postcss from "postcss";
 import cascadeLayers from "@csstools/postcss-cascade-layers";
 import { transform } from "lightningcss";
+import { tvBreakpointCss } from "./tv-css.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -19,9 +20,11 @@ if (!cssHref) throw new Error("No stylesheet found in dist/index.html");
 
 // 1. lower nesting, new colour formats, media query ranges, inset ...
 const targets = { chrome: 79 << 16 };
+const mainCss = fs.readFileSync(path.join(dist, cssHref), "utf8");
 const lowered = transform({
   filename: "app.css",
-  code: fs.readFileSync(path.join(dist, cssHref)),
+  // the TV breakpoint copies (see tv-css.mjs) travel inside the old-browser file too
+  code: Buffer.from(mainCss + "\n" + tvBreakpointCss(mainCss)),
   targets,
   minify: false,
 }).code.toString();
@@ -78,6 +81,7 @@ if (/@media[^{]*[<>]=?/.test(out.toString())) throw new Error("legacy CSS still 
 
 const name = `legacy-${createHash("sha256").update(out).digest("hex").slice(0, 8)}.css`;
 fs.writeFileSync(path.join(dist, "assets", name), out);
-if (!html.includes('<script src="/tv-init.js">')) throw new Error("tv-init.js tag missing from dist/index.html");
-fs.writeFileSync(indexFile, html.replace('<script src="/tv-init.js">', `<script src="/tv-init.js" data-legacy-css="/assets/${name}">`));
+const tag = html.match(/<script src="\/tv-init\.js"[^>]*>/);
+if (!tag) throw new Error("tv-init.js tag missing from dist/index.html");
+fs.writeFileSync(indexFile, html.replace(tag[0], tag[0].replace(">", ` data-legacy-css="/assets/${name}">`)));
 console.log(`legacy-css: ${name} (${Math.round(out.length / 1024)} KB, old browsers only)`);

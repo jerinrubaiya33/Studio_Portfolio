@@ -89,7 +89,7 @@ html.tv .w-\[90px\]:not([class*="sm:w-"]):not([class*="md:w-"]):not([class*="lg:
   html.tv .md\:text-\[22px\]:not([class*="lg:text-"]):not([class*="xl:text-"]):not([class*="2xl:text-"]) { font-size: 1.375rem; }
   html.tv .md\:w-\[380px\]:not([class*="lg:w-"]):not([class*="xl:w-"]):not([class*="2xl:w-"]) { width: 23.75rem; }
 }
-@media (min-width: 64rem) {
+@media (min-width: 800px) {
   html.tv .lg\:h-\[460px\]:not([class*="xl:h-"]):not([class*="2xl:h-"]) { height: 28.75rem; }
   html.tv .lg\:h-\[550px\]:not([class*="xl:h-"]):not([class*="2xl:h-"]) { height: 34.375rem; }
   html.tv .lg\:h-\[600px\]:not([class*="xl:h-"]):not([class*="2xl:h-"]) { height: 37.5rem; }

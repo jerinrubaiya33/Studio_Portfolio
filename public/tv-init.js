@@ -34,14 +34,31 @@
     if (viewport && window.innerWidth < 1100 && window.innerWidth > window.innerHeight) {
       viewport.setAttribute("content", "width=1920");
     }
+    // Icons have fixed pixel sizes: scale them with the text (the page size is 1.25% of the width)
+    var setZoom = function () {
+      doc.style.setProperty("--tv-zoom", String(Math.min(Math.max(window.innerWidth * 0.0125, 12), 48) / 16));
+    };
+    setZoom();
+    window.addEventListener("resize", setZoom);
+  }
+
+  var me = document.currentScript;
+  var isTv = /\btv\b/.test(doc.className);
+
+  // TV copy of the laptop layout rules, for TVs that report a screen under 1024px wide
+  var tvCss = me && me.getAttribute("data-tv-css");
+  if (isTv && tvCss) {
+    var tvLink = document.createElement("link");
+    tvLink.rel = "stylesheet";
+    tvLink.href = tvCss;
+    document.head.appendChild(tvLink);
   }
 
   // Older browsers cannot read the modern stylesheet (cascade layers, oklch colours)
   var modern = window.CSS && CSS.supports && CSS.supports("color", "oklch(50% 0.1 200)") && window.CSSLayerBlockRule;
-  var me = document.currentScript;
   var legacy = me && me.getAttribute("data-legacy-css");
   // TVs only: phones and computers are left exactly as they were
-  if (!modern && legacy && /\btv\b/.test(doc.className)) {
+  if (!modern && legacy && isTv) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = legacy;

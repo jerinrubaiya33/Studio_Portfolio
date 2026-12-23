@@ -329,7 +329,9 @@ function FullProject() {
   // Mobile detection (matches the lg: breakpoint used for the hover preview)
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
-    const mql = window.matchMedia("(max-width: 1023px)");
+    // TVs (html.tv) often report ~960px wide but are laptop-sized screens: only treat phones as mobile
+    const onTv = document.documentElement.classList.contains("tv");
+    const mql = window.matchMedia(onTv ? "(max-width: 799px)" : "(max-width: 1023px)");
     const handleChange = () => setIsMobile(mql.matches);
     handleChange();
     mql.addEventListener("change", handleChange);

@@ -138,7 +138,7 @@ const Services = () => {
               <Reveal key={item.title} delay={idx * 1200}>
 
                 {/* Reduced vertical padding even more on desktop (md:py-6 lg:py-10) */}
-                <div className="grid grid-cols-1 items-center gap-8 py-8 sm:py-12 md:py-6 lg:py-10 lg:grid-cols-12 lg:gap-16 px-0 sm:px-4 md:px-8 lg:px-20">
+                <div className="tv-svc-row grid grid-cols-1 items-center gap-8 py-8 sm:py-12 md:py-6 lg:py-10 lg:grid-cols-12 lg:gap-16 px-0 sm:px-4 md:px-8 lg:px-20">
 
                   <div className="flex flex-col justify-center text-left lg:col-span-6 pr-0 lg:pr-4">
 
@@ -146,7 +146,7 @@ const Services = () => {
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 sm:mt-4 lg:mt-5 max-w-lg font-mono text-xs sm:text-sm md:text-base font-medium leading-relaxed text-gray-900">
+                    <p className="tv-svc-desc mt-3 sm:mt-4 lg:mt-5 max-w-lg font-mono text-xs sm:text-sm md:text-base font-medium leading-relaxed text-gray-900">
                       {item.subtitle}
                     </p>
 
@@ -170,7 +170,7 @@ const Services = () => {
                       {item.items.map((service) => (
                         <li
                           key={service.slug}
-                          className="font-mono text-[11px] sm:text-xs md:text-base font-semibold uppercase tracking-wide text-white"
+                          className="tv-svc-item font-mono text-[11px] sm:text-xs md:text-base font-semibold uppercase tracking-wide text-white"
                         >
                           <Link
                             to={`/services/${service.slug}`}

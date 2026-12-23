@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 const src = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src");
 const files = fs.readdirSync(src, { recursive: true }).filter((f) => String(f).endsWith(".jsx"));
 const re = /(?<![\w\-:])((?:sm|md|lg):)?(text|w|h|max-w|max-h|min-h|min-w)-\[(\d+)px\](?![\w-])/g;
-const BREAKPOINTS = { "": null, "sm:": "40rem", "md:": "48rem", "lg:": "64rem" };
+// TVs often report 960px wide, so "lg" sizes start at 800px here (html.tv only)
+const BREAKPOINTS = { "": null, "sm:": "40rem", "md:": "48rem", "lg:": "800px" };
 const PROPS = { text: "font-size", w: "width", h: "height", "max-w": "max-width", "max-h": "max-height", "min-h": "min-height", "min-w": "min-width" };
 const HIGHER = ["sm:", "md:", "lg:", "xl:", "2xl:"];
 

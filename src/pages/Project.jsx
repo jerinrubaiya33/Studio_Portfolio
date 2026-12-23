@@ -180,7 +180,7 @@ function Project() {
         className="mb-10 sm:mb-14 md:mb-16 mt-0 sm:mt-20 md:mt-0 border-b pb-5 sm:pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 border-white/20"
       >
         <div>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl mt-10 sm:mt-15 lg:text-5xl mb-2 sm:mb-3 font-normal font-mono tracking-tight sm:tracking-[0.1rem] leading-none uppercase transition-colors duration-500 text-white">
+          <h2 className="tv-portfolio-title text-3xl sm:text-5xl md:text-6xl mt-10 sm:mt-15 lg:text-5xl mb-2 sm:mb-3 font-normal font-mono tracking-tight sm:tracking-[0.1rem] leading-none uppercase transition-colors duration-500 text-white">
             Portfolio
           </h2>
         </div>
